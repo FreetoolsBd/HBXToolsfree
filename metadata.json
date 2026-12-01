@@ -1,0 +1,6 @@
+{
+  "name": "Twitter (X) Cookie to Auth Token Extractor",
+  "description": "A secure, browser-based tool to extract auth_token values from Twitter (X) cookies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

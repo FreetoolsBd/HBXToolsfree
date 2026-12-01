@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    color-scheme: dark;
+    --bg-canvas: #0a0a0a;
+    --bg-card: #141414;
+    --bg-header: rgba(20, 20, 20, 0.95);
+    --bg-well: #0a0a0a;
+    --bg-hover: #141414;
+    --border-color: #262626;
+    --border-hover: rgba(255, 255, 255, 0.4);
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+    --text-subtle: #71717a;
+    --text-divider: #3f3f46;
+    --focus-ring: #ffffff;
+    --pill-active-bg: #ffffff;
+    --pill-active-text: #0a0a0a;
+    --scrollbar-thumb: #27272a;
+    --scrollbar-thumb-hover: #3f3f46;
+    --green-accent: #4ade80;
+    --red-accent: #f87171;
+    --sec-bg: rgba(0, 186, 124, 0.1);
+    --sec-border: rgba(0, 186, 124, 0.35);
+    --sec-text: #8ef0c9;
+    --bn-bg: rgba(250, 204, 21, 0.15);
+    --bn-border: rgba(250, 204, 21, 0.4);
+    --bn-text: #fde047;
+    --brand-pill-bg: rgba(56, 189, 248, 0.15);
+    --brand-pill-border: rgba(56, 189, 248, 0.45);
+    --brand-pill-text: #7dd3fc;
+    --free-banner-bg: rgba(245, 158, 11, 0.12);
+    --free-banner-hover: rgba(245, 158, 11, 0.2);
+    --free-banner-border: rgba(245, 158, 11, 0.65);
+    --free-banner-text: #fef08a;
+    --free-banner-icon: #facc15;
+    --tg-text: #e0f2fe;
+    --tg-icon: #38bdf8;
+    --modal-backdrop: rgba(0, 0, 0, 0.78);
+    --selection-bg: rgba(255, 255, 255, 0.2);
+  }
+
+  :root[data-theme="white"] {
+    color-scheme: light;
+    --bg-canvas: #f4f6f8;
+    --bg-card: #ffffff;
+    --bg-header: rgba(255, 255, 255, 0.95);
+    --bg-well: #f8fafc;
+    --bg-hover: #f1f5f9;
+    --border-color: #e2e8f0;
+    --border-hover: #94a3b8;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --text-divider: #cbd5e1;
+    --focus-ring: #0f172a;
+    --pill-active-bg: #0f172a;
+    --pill-active-text: #ffffff;
+    --scrollbar-thumb: #cbd5e1;
+    --scrollbar-thumb-hover: #94a3b8;
+    --green-accent: #15803d;
+    --red-accent: #dc2626;
+    --sec-bg: rgba(16, 185, 129, 0.1);
+    --sec-border: rgba(16, 185, 129, 0.35);
+    --sec-text: #065f46;
+    --bn-bg: rgba(250, 204, 21, 0.22);
+    --bn-border: rgba(202, 138, 4, 0.45);
+    --bn-text: #854d0e;
+    --brand-pill-bg: rgba(14, 165, 233, 0.12);
+    --brand-pill-border: rgba(2, 132, 199, 0.35);
+    --brand-pill-text: #0369a1;
+    --free-banner-bg: rgba(251, 191, 36, 0.18);
+    --free-banner-hover: rgba(251, 191, 36, 0.28);
+    --free-banner-border: rgba(217, 119, 6, 0.55);
+    --free-banner-text: #78350f;
+    --free-banner-icon: #d97706;
+    --tg-text: #0c4a6e;
+    --tg-icon: #0284c7;
+    --modal-backdrop: rgba(15, 23, 42, 0.55);
+    --selection-bg: rgba(15, 23, 42, 0.15);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel-animate {
+  animation: tabFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop-animate {
+  animation: modalBackdropFade 200ms ease-out;
+}
+
+.modal-card-animate {
+  animation: modalCardPop 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel-animate,
+  .modal-backdrop-animate,
+  .modal-card-animate {
+    animation: none;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
